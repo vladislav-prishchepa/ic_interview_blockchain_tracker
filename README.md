@@ -28,6 +28,8 @@ Management endpoints:
 * GET http://localhost:5002/k8s/readiness - readiness probe for k8s
 * GET http://localhost:5002/k8s/startup - startup probe for k8s
 
+All endpoints allow anonymous access.
+
 ## Local run
 
 Requires .NET 11 SDK to build and run.
