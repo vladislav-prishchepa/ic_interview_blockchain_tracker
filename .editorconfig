@@ -1,0 +1,28 @@
+[*.cs]
+
+csharp_style_prefer_primary_constructors = false
+
+# general
+
+dotnet_diagnostic.CA1303.severity = none
+dotnet_diagnostic.CA1873.severity = none
+dotnet_diagnostic.CA2201.severity = none
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA1819.severity = none
+dotnet_diagnostic.CA1008.severity = none
+dotnet_diagnostic.CA1062.severity = none
+dotnet_diagnostic.CA1056.severity = none
+dotnet_diagnostic.CA1515.severity = none
+dotnet_diagnostic.CA1812.severity = none
+dotnet_diagnostic.CA1031.severity = none
+dotnet_diagnostic.CA2007.severity = none
+
+# Threading 
+dotnet_diagnostic.VSTHRD003.severity = none
+
+[*Test{s.cs,.cs,sBase.cs,Base.cs}]
+dotnet_diagnostic.VSTHRD200.severity = none
+dotnet_diagnostic.CA1707.severity = none
+
+[*Controller.cs]
+dotnet_diagnostic.VSTHRD200.severity = none

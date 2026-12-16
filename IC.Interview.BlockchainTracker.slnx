@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/settings/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="nuget.config" />
+    <File Path="README.md" />
+    <File Path="version.json" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/AppHost/AppHost.csproj" Id="408a0e10-3a2f-4859-8c32-865f47ed810c" />
+    <Project Path="src/DbMigrator/DbMigrator.csproj" Id="2cb9c3cc-42f0-4fdb-8027-a7bb503b49bd" />
+    <Project Path="src/Infrastructure/Infrastructure.csproj" Id="1c0e3314-3527-4715-af9d-68317bed1e77" />
+    <Project Path="src/Service/Service.csproj" Id="5f041b3c-d3cd-4e72-add6-2d2f60365f04" />
+  </Folder>
+</Solution>

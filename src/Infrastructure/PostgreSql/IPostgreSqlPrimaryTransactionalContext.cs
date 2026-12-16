@@ -1,0 +1,3 @@
+﻿namespace IC.Interview.BlockchainTracker.Infrastructure.PostgreSql;
+
+public interface IPostgreSqlPrimaryTransactionalContext : IPostgreSqlPrimaryContext;

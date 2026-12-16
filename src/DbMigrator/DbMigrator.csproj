@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\postgres\migrations\*.sql">
+      <Visible>true</Visible>
+      <LinkBase>postgres\migrations\</LinkBase>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ContentWithTargetPath Include="..\..\postgres\migrations\*.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>postgres\migrations\%(Filename)%(Extension)</TargetPath>
+    </ContentWithTargetPath>
+  </ItemGroup>
+
+</Project>
