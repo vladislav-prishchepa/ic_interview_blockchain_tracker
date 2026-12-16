@@ -28,7 +28,7 @@ Management endpoints:
 * GET http://localhost:5002/k8s/readiness - readiness probe for k8s
 * GET http://localhost:5002/k8s/startup - startup probe for k8s
 
-All endpoints allow anonymous access.
+All endpoints currently allow anonymous access.
 
 ## Local run
 
@@ -67,3 +67,9 @@ Any unexpected exception for any chain tracker will trigger service's restart - 
 ### Monitoring
 
 Application provides some important metrics, like BlockCypher's API call results counters, internal queue processing timings and per-chain last known block height. It allows to implement alerts on infrastructure level (like Prometheus alerts). So there isn't any in-app health check that observe BlockCypher API success ratio or something like that.
+
+## Next steps
+
+* unit, integration and functional tests
+* public API authentication and authorization with Basic credentials
+* public API rate limits
