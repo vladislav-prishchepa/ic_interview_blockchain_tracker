@@ -1,4 +1,5 @@
-﻿using IC.Interview.BlockchainTracker.Infrastructure.HealthChecks;
+﻿using IC.Interview.BlockchainTracker.Infrastructure.AppVersion;
+using IC.Interview.BlockchainTracker.Infrastructure.HealthChecks;
 using IC.Interview.BlockchainTracker.Infrastructure.Options;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -34,7 +35,7 @@ public static class ApplicationExtensions
                     pipeline.UseRouting();
                     pipeline.UseEndpoints(static endpoints =>
                     {
-                        endpoints.MapGet("/", () => "Management interface");
+                        endpoints.MapGet("/", (IApplicationVersionProvider appVersion) => $"Management interface, app version {appVersion.Version} (commit {appVersion.Commit} at {appVersion.CommitDate})");
                         endpoints.MapPrometheusScrapingEndpoint("/metrics");
                         endpoints.MapHealthChecks(
                             "/health",

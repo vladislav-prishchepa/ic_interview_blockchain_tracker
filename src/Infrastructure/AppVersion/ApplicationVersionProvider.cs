@@ -5,19 +5,29 @@ namespace IC.Interview.BlockchainTracker.Infrastructure.AppVersion;
 
 internal sealed class ApplicationVersionProvider : IApplicationVersionProvider
 {
+    public string? Version { get; }
     public string? Sha { get; }
     public string? Commit { get; }
     public DateTime? CommitDate { get; }
 
     public ApplicationVersionProvider()
     {
-        var thisAssemblyType = Assembly.GetEntryAssembly()?.GetType("ThisAssembly");
+        var entryAssembly = Assembly.GetEntryAssembly();
+        if (entryAssembly is null)
+            return;
+
+        var thisAssemblyType = entryAssembly.GetType("ThisAssembly");
         if (thisAssemblyType is null)
             return;
 
         if (!thisAssemblyType.IsDefined(typeof(GeneratedCodeAttribute)) ||
             thisAssemblyType.GetCustomAttribute<GeneratedCodeAttribute>()!.Tool != "Nerdbank.GitVersioning.Tasks")
             return;
+
+        if (entryAssembly.IsDefined(typeof(AssemblyInformationalVersionAttribute)))
+        {
+            Version = entryAssembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
+        }
 
         foreach (var fieldInfo in thisAssemblyType.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.FlattenHierarchy))
         {
